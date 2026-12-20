@@ -16,7 +16,7 @@ public class list_of_batch_file {
      ** Attributes                                                           **
      **************************************************************************/
     private static final String kFile_extension = "LUM";
-    public String pName;
+    public String aName;
     public int aLength;									// (ARINC665-2 �3.2.3.3.1)  (ARINC665-3 �3.3.2.3.3.1)  (ARINC665-4 �3.3.2.3.3.1)
     public char aVersion;								// (ARINC665-2 �3.2.3.3.2)  (ARINC665-3 �3.3.2.3.3.2)  (ARINC665-4 �3.3.2.3.3.2)
     public final char kSpare = 0;						// (ARINC665-2 �3.2.3.3.3)  (ARINC665-3 �3.3.2.3.3.3)  (ARINC665-4 �3.3.2.3.3.3)
@@ -43,7 +43,7 @@ public class list_of_batch_file {
                               String a_batch_PN,
                               String a_batch_filename) {
         // Build the name of list of loads file using the basename and the extension
-        pName = "BATCHES." + kFile_extension;
+		aName = "BATCHES." + kFile_extension;
         // Set the length to 2 (size of BATCHES.LUM File Length field)
         aLength = 2;
         // Set the Media File Format Version field
@@ -126,7 +126,7 @@ public class list_of_batch_file {
 	public void BuildListOfBatchFile() throws IOException {
 		int i;
         int size;
-        FileOutputStream lOut_file = new FileOutputStream(pName);
+        FileOutputStream lOut_file = new FileOutputStream(aName);
 
         size = file.WriteInt(lOut_file, aLength);
         size += file.WriteChar(lOut_file, aVersion);
@@ -147,7 +147,7 @@ public class list_of_batch_file {
             size += file.WriteChar(lOut_file, kMember_sequence_number);
         }
         lOut_file.close();
-        aCRC16 = integrity_check.AddCRC16AtEndOfFile(pName);
-        System.out.printf("*** Information *** CRC16 of file %s : 0x%04X\n", pName, aCRC16);
+        aCRC16 = integrity_check.AddCRC16AtEndOfFile(aName);
+        System.out.printf("*** Information *** CRC16 of file %s : 0x%04X\n", aName, aCRC16);
 	}
 }

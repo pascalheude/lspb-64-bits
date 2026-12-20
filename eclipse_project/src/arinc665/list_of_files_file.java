@@ -50,6 +50,7 @@ public class list_of_files_file {
     		                  String a_load_PN,
                               header_file a_header_file,
                               list_of_loads_file a_list_of_loads_file,
+                              list_of_batch_file a_list_of_batch_file,
                               data_file a_data_file,
                               support_file a_support_file,
                               batch_file a_batch_file,
@@ -225,17 +226,17 @@ public class list_of_files_file {
         // Increase the length (size of File Pointer field)
         aLength++;
 
-        // Batch file (see ARINC665-2 �2.3.1)
-        // Third file (index = 2)
+        // BATCHES.LUM file
+        // Second file (index = 2)
         file_index = 2;
         // Set the File Name Length field
-        aFN_length[2] = (char) a_batch_file.aName.length();
+        aFN_length[2] = (char) a_list_of_batch_file.aName.length();
         // Increase the length (size of File Name Length field)
         aLength++;
         // Set the File Name field
-        aFile_name[2] = new String(a_batch_file.aName);
+        aFile_name[2] = new String(a_list_of_batch_file.aName);
         // Increase the length (size of File Name field)
-        aLength += (1 + a_batch_file.aName.length()) / 2;
+        aLength += (1 + a_list_of_batch_file.aName.length()) / 2;
         // Set the File Pathname Length field
         aFP_length[2] = 2;
         // Increase the length (size of File Pathname Length field)
@@ -249,7 +250,7 @@ public class list_of_files_file {
         // Increase the length (size of Member Sequence Number field)
         aLength++;
         // Set the File CRC field
-        aFile_CRC[2] = a_batch_file.aCRC16;
+        aFile_CRC[2] = a_list_of_batch_file.aCRC16;
         // Increase the length (size of File CRC field)
         aLength++;
         if ((a_norm_version == ARINC_norm_version.ARINC665_3) ||
@@ -263,7 +264,7 @@ public class list_of_files_file {
         // Set the File Pointer field
         aFile_pointer[2] = (char) (1 +
                                    1 +
-                                   ((1 + a_batch_file.aName.length()) / 2) +
+                                   ((1 + a_list_of_batch_file.aName.length()) / 2) +
                                    1 +
                                    ((1 + 1) / 2) +
                                    1 +
@@ -278,24 +279,77 @@ public class list_of_files_file {
         // Increase the length (size of File Pointer field)
         aLength++;
 
+        // Batch file (see ARINC665-2 �2.3.1)
+        // Third file (index = 3)
+        file_index = 3;
+        // Set the File Name Length field
+        aFN_length[3] = (char) a_batch_file.aName.length();
+        // Increase the length (size of File Name Length field)
+        aLength++;
+        // Set the File Name field
+        aFile_name[3] = new String(a_batch_file.aName);
+        // Increase the length (size of File Name field)
+        aLength += (1 + a_batch_file.aName.length()) / 2;
+        // Set the File Pathname Length field
+        aFP_length[3] = 2;
+        // Increase the length (size of File Pathname Length field)
+        aLength++;
+        // Set the File Pathname field
+        aFile_pathname[3] = new String("\\.");
+        // Increase the length (size of File Pathname field)
+        aLength += (1 + 2) / 2;
+        // Set the Member Sequence Number field
+        //aMember_sequence_number = 1;
+        // Increase the length (size of Member Sequence Number field)
+        aLength++;
+        // Set the File CRC field
+        aFile_CRC[3] = a_batch_file.aCRC16;
+        // Increase the length (size of File CRC field)
+        aLength++;
+        if ((a_norm_version == ARINC_norm_version.ARINC665_3) ||
+        	(a_norm_version == ARINC_norm_version.ARINC665_4) ||
+    		(a_norm_version == ARINC_norm_version.ARINC665_5)) {
+        	// Increase the length (size of File Check Value Length field)
+        	aLength++;
+        }
+        else {
+        }
+        // Set the File Pointer field
+        aFile_pointer[3] = (char) (1 +
+                                   1 +
+                                   ((1 + a_batch_file.aName.length()) / 2) +
+                                   1 +
+                                   ((1 + 1) / 2) +
+                                   1 +
+                                   1);
+        if ((a_norm_version == ARINC_norm_version.ARINC665_3) ||
+        	(a_norm_version == ARINC_norm_version.ARINC665_4) ||
+    		(a_norm_version == ARINC_norm_version.ARINC665_5)) {
+        	aFile_pointer[3]++;
+        }
+        else {
+        }
+        // Increase the length (size of File Pointer field)
+        aLength++;
+
         // Data files
         for(i=0;i < a_data_file.aName.length;i++) {
-            // Next file (index = 3, ...)
+            // Next file (index = 4, ...)
         	file_index++;
             // Set the File Name Length field
-            aFN_length[i + 3] = (char) a_data_file.aName[i].length();
+            aFN_length[i + 4] = (char) a_data_file.aName[i].length();
             // Increase the length (size of File Name Length field)
             aLength++;
             // Set the File Name field
-            aFile_name[i + 3] = new String(a_data_file.aName[i]);
+            aFile_name[i + 4] = new String(a_data_file.aName[i]);
             // Increase the length (size of File Name field)
             aLength += (1 + a_data_file.aName[i].length()) / 2;
             // Set the File Pathname Length field
-            aFP_length[i + 3] = (char) (a_sub_directory.length() + 2);
+            aFP_length[i + 4] = (char) (a_sub_directory.length() + 2);
             // Increase the length (size of File Pathname Length field)
             aLength++;
             // Set the File Pathname field
-            aFile_pathname[i + 3] = new String("\\" + a_sub_directory + "\\");
+            aFile_pathname[i + 4] = new String("\\" + a_sub_directory + "\\");
             // Increase the length (size of File Pathname field)
             aLength += (1 + a_sub_directory.length() + 2) / 2;
             // Set the Member Sequence Number field
@@ -303,7 +357,7 @@ public class list_of_files_file {
             // Increase the length (size of Member Sequence Number field)
             aLength++;
             // Set the File CRC field
-            aFile_CRC[i + 3] = a_data_file.aCRC16[i];
+            aFile_CRC[i + 4] = a_data_file.aCRC16[i];
             // Increase the length (size of File CRC field)
             aLength++;
             if ((a_norm_version == ARINC_norm_version.ARINC665_3) ||
@@ -316,11 +370,11 @@ public class list_of_files_file {
             }
             if (i == (a_data_file.aName.length - 1)) {
                 // Set the File Pointer field
-                aFile_pointer[i + 3] = 0;
+                aFile_pointer[i + 4] = 0;
             }
             else {
                 // Set the File Pointer field
-                aFile_pointer[i + 3] = (char) (1 +
+                aFile_pointer[i + 4] = (char) (1 +
                                                1 +
                                                ((1 + a_data_file.aName[i].length()) / 2) +
                                                1 +
@@ -330,7 +384,7 @@ public class list_of_files_file {
                 if ((a_norm_version == ARINC_norm_version.ARINC665_3) ||
                 	(a_norm_version == ARINC_norm_version.ARINC665_4) ||
             		(a_norm_version == ARINC_norm_version.ARINC665_5)) {
-                	aFile_pointer[i + 3]++;
+                	aFile_pointer[i + 4]++;
                 }
                 else {
                 }
@@ -483,6 +537,7 @@ public class list_of_files_file {
                               String a_load_PN,
                               header_file a_header_file,
                               list_of_loads_file a_list_of_loads_file,
+                              list_of_batch_file a_list_of_batch_file,
                               data_file a_data_file,
                               support_file a_support_file,
                               char a_load_integrity_check) {
@@ -657,24 +712,77 @@ public class list_of_files_file {
         // Increase the length (size of File Pointer field)
         aLength++;
 
+        // BATCHES.LUM file
+        // Second file (index = 2)
+        file_index = 2;
+        // Set the File Name Length field
+        aFN_length[2] = (char) a_list_of_batch_file.aName.length();
+        // Increase the length (size of File Name Length field)
+        aLength++;
+        // Set the File Name field
+        aFile_name[2] = new String(a_list_of_batch_file.aName);
+        // Increase the length (size of File Name field)
+        aLength += (1 + a_list_of_batch_file.aName.length()) / 2;
+        // Set the File Pathname Length field
+        aFP_length[2] = 2;
+        // Increase the length (size of File Pathname Length field)
+        aLength++;
+        // Set the File Pathname field
+        aFile_pathname[2] = new String("\\.");
+        // Increase the length (size of File Pathname field)
+        aLength += (1 + 2) / 2;
+        // Set the Member Sequence Number field
+        //aMember_sequence_number = 1;
+        // Increase the length (size of Member Sequence Number field)
+        aLength++;
+        // Set the File CRC field
+        aFile_CRC[2] = a_list_of_batch_file.aCRC16;
+        // Increase the length (size of File CRC field)
+        aLength++;
+        if ((a_norm_version == ARINC_norm_version.ARINC665_3) ||
+        	(a_norm_version == ARINC_norm_version.ARINC665_4) ||
+    		(a_norm_version == ARINC_norm_version.ARINC665_5)) {
+        	// Increase the length (size of File Check Value Length field)
+        	aLength++;
+        }
+        else {
+        }
+        // Set the File Pointer field
+        aFile_pointer[2] = (char) (1 +
+                                   1 +
+                                   ((1 + a_list_of_batch_file.aName.length()) / 2) +
+                                   1 +
+                                   ((1 + 1) / 2) +
+                                   1 +
+                                   1);
+        if ((a_norm_version == ARINC_norm_version.ARINC665_3) ||
+        	(a_norm_version == ARINC_norm_version.ARINC665_4) ||
+    		(a_norm_version == ARINC_norm_version.ARINC665_5)) {
+        	aFile_pointer[2]++;
+        }
+        else {
+        }
+        // Increase the length (size of File Pointer field)
+        aLength++;
+
         // Data files
         for(i=0;i < a_data_file.aName.length;i++) {
-            // Next file (index = 2, ...)
+            // Next file (index = 3, ...)
         	file_index++;
             // Set the File Name Length field
-            aFN_length[i + 2] = (char) a_data_file.aName[i].length();
+            aFN_length[i + 3] = (char) a_data_file.aName[i].length();
             // Increase the length (size of File Name Length field)
             aLength++;
             // Set the File Name field
-            aFile_name[i + 2] = new String(a_data_file.aName[i]);
+            aFile_name[i + 3] = new String(a_data_file.aName[i]);
             // Increase the length (size of File Name field)
             aLength += (1 + a_data_file.aName[i].length()) / 2;
             // Set the File Pathname Length field
-            aFP_length[i + 2] = (char) (a_sub_directory.length() + 2);
+            aFP_length[i + 3] = (char) (a_sub_directory.length() + 2);
             // Increase the length (size of File Pathname Length field)
             aLength++;
             // Set the File Pathname field
-            aFile_pathname[i + 2] = new String("\\" + a_sub_directory + "\\");
+            aFile_pathname[i + 3] = new String("\\" + a_sub_directory + "\\");
             // Increase the length (size of File Pathname field)
             aLength += (1 + a_sub_directory.length() + 2) / 2;
             // Set the Member Sequence Number field
@@ -682,7 +790,7 @@ public class list_of_files_file {
             // Increase the length (size of Member Sequence Number field)
             aLength++;
             // Set the File CRC field
-            aFile_CRC[i + 2] = a_data_file.aCRC16[i];
+            aFile_CRC[i + 3] = a_data_file.aCRC16[i];
             // Increase the length (size of File CRC field)
             aLength++;
             if ((a_norm_version == ARINC_norm_version.ARINC665_3) ||
@@ -695,11 +803,11 @@ public class list_of_files_file {
             }
             if (i == (a_data_file.aName.length - 1)) {
                 // Set the File Pointer field
-                aFile_pointer[i + 2] = 0;
+                aFile_pointer[i + 3] = 0;
             }
             else {
                 // Set the File Pointer field
-                aFile_pointer[i + 2] = (char) (1 +
+                aFile_pointer[i + 3] = (char) (1 +
                                                1 +
                                                ((1 + a_data_file.aName[i].length()) / 2) +
                                                1 +
@@ -709,7 +817,7 @@ public class list_of_files_file {
                 if ((a_norm_version == ARINC_norm_version.ARINC665_3) ||
                 	(a_norm_version == ARINC_norm_version.ARINC665_4) ||
             		(a_norm_version == ARINC_norm_version.ARINC665_5)) {
-                	aFile_pointer[i + 2]++;
+                	aFile_pointer[i + 3]++;
                 }
                 else {
                 }

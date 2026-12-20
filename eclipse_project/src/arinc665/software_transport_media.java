@@ -4,7 +4,7 @@ package arinc665;
  * Class : software_transport_media
  */
 public class software_transport_media {
-	// (ARINC665-2 §3.0) (ARINC665-3 §3.0)
+	// (ARINC665-2 ï¿½3.0) (ARINC665-3 ï¿½3.0)
     /**************************************************************************
      ** Attributes                                                           **
      **************************************************************************/
@@ -28,21 +28,22 @@ public class software_transport_media {
                                                      a_THWID_list);
         // Build the list of loads file
         aList_of_loads_file.BuildListOfLoadsFile();
+        // Initialize the list of batch file
+        aList_of_batch_file = new list_of_batch_file(a_norm_version,
+                                                     a_load_PN,
+                                                     a_software_part.aBatch_file.aBatch_file_PN,
+                                                     a_software_part.aBatch_file.aName);
+        // Build the list of batch file
+        aList_of_batch_file.BuildListOfBatchFile();
         // If batch file is requested
         if (a_software_part.aBatch_file != null) {
-            // Initialize the list of batch file
-            aList_of_batch_file = new list_of_batch_file(a_norm_version,
-                                                         a_load_PN,
-                                                         a_software_part.aBatch_file.aBatch_file_PN,
-                                                         a_software_part.aBatch_file.aName);
-            // Build the list of batch file
-            aList_of_batch_file.BuildListOfBatchFile();
             // Initialize the list of files file
             aList_of_files_file = new list_of_files_file(a_norm_version,
                                                          a_sub_directory,
                                                          a_load_PN,
                                                          a_software_part.aHeader_file,
                                                          aList_of_loads_file,
+                                                         aList_of_batch_file,
                                                          a_software_part.aData_file,
                                                          a_software_part.aSupport_file,
                                                          a_software_part.aBatch_file,
@@ -55,6 +56,7 @@ public class software_transport_media {
                                                          a_load_PN,
                                                          a_software_part.aHeader_file,
                                                          aList_of_loads_file,
+                                                         aList_of_batch_file,
                                                          a_software_part.aData_file,
                                                          a_software_part.aSupport_file,
                                                          a_load_integrity_check);
