@@ -504,7 +504,7 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
                 }
                 break;
             case CODE :
-                if (a_length != 3) {
+                if (lString.matches("[A-Z]{3}") == false) {
                     throw new SAXException("*** Error *** Invalid company code");
                 }
                 else {
