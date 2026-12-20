@@ -317,6 +317,7 @@ public class LSPB extends JFrame {
 									 lF_with_UDD,
 									 lUDD,
 									 pXML_configuration_file.aF_media_required,
+									 pXML_configuration_file.aMedia_integrity_check,
 									 pXML_configuration_file.aMMM + a_CC + pXML_configuration_file.aLoad_PN,
 									 pF_with_CRC);
 		}

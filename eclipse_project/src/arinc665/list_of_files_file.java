@@ -54,7 +54,7 @@ public class list_of_files_file {
                               data_file a_data_file,
                               support_file a_support_file,
                               batch_file a_batch_file,
-                              char a_load_integrity_check) {
+                              char a_media_integrity_check) {
         int i;
         int file_index;
 
@@ -470,7 +470,7 @@ public class list_of_files_file {
             aPointer_to_FCV = aLength;
             // Increase the length (size of FILES.LUM File Check Value Length field)
             aLength++;
-        	switch(a_load_integrity_check) {
+        	switch(a_media_integrity_check) {
 	        	case 3 :
 	            	aCheck_value_length = 4;
 	            	aCheck_value_type = check_value_type.CRC32;
@@ -540,7 +540,7 @@ public class list_of_files_file {
                               list_of_batch_file a_list_of_batch_file,
                               data_file a_data_file,
                               support_file a_support_file,
-                              char a_load_integrity_check) {
+                              char a_media_integrity_check) {
         int i;
         int file_index;
 
@@ -903,7 +903,7 @@ public class list_of_files_file {
             aPointer_to_FCV = aLength;
             // Increase the length (size of FILES.LUM File Check Value Length field)
             aLength++;
-        	switch(a_load_integrity_check) {
+        	switch(a_media_integrity_check) {
 	        	case 3 :
 	            	aCheck_value_length = 4;
 	            	aCheck_value_type = check_value_type.CRC32;

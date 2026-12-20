@@ -55,6 +55,7 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
 	public String aLoad_type_description;
 	public char aLoad_type_ID;
 	public char aLoad_integrity_check;
+	public char aMedia_integrity_check;
 	public String aInput_file;
 	public char aInput_file_integrity_check;
 	public byte aPadding;
@@ -328,6 +329,18 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
         }
         else if (a_qualified_name.equals("MEDIA")) {
         	pXML_tag = T_XMLTag.MEDIA;
+            try {
+                int j = a_attr.getIndex("integrity_check");
+                if (j != -1) {
+                	aMedia_integrity_check = GetIntegrityCheckValue(a_attr.getValue("integrity_check"));
+                }
+                else {
+                	aMedia_integrity_check = 0;
+                }
+            }
+            catch(Exception e) {
+            	aMedia_integrity_check = 0;
+            }
         }
         else {
             throw new SAXException("*** Error *** Unknown tag " + a_qualified_name);
@@ -361,6 +374,7 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
     	aLoad_type_description = null;
     	aLoad_type_ID = 0;
     	aLoad_integrity_check = 0;
+    	aMedia_integrity_check = 0;
     	aSplit_size = 32748;
     	aTHWID = null;
     	aSupport_file = null;
@@ -499,25 +513,34 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
                 System.out.printf("Company name : %s\n", aMMM);
                 break;
             case LOAD : // TODO : to test
-            	if (aLoad_integrity_check == 4) {
-                    if (aNorm_version == 2) {
-                    	System.out.printf("*** Information *** integrity check is useless with ARINC665 version 2\n");
-                    }
-                    else {
-                		System.out.printf("Load integrity check : MD5\n");
-                    }
-            	}
-            	else if (aLoad_integrity_check == 5) {
-                    if (aNorm_version == 2) {
-                    	System.out.printf("*** Information *** integrity check is useless with ARINC665 version 2\n");
-                    }
-                    else {
-                		System.out.printf("Load integrity check : SHA-1\n");
-                    }
-            	}
+            	if ((aLoad_integrity_check != 0) && ((aNorm_version == 1) || (aNorm_version == 2))) {
+            		aLoad_integrity_check = 0;
+                	System.out.printf("*** Warning *** integrity check is useless with ARINC665 version 1 or 2\n");
+                }
             	else {
+            		switch(aLoad_integrity_check) {
+            		    case 3 :
+                    		System.out.printf("Load integrity check : CRC32\n");
+            		    	break;
+            		    case 4 :
+                    		System.out.printf("Load integrity check : MD5\n");
+            		    	break;
+            		    case 5 :
+                    		System.out.printf("Load integrity check : SHA-1\n");
+            		    	break;
+            		    case 6 :
+                    		System.out.printf("Load integrity check : SHA-256\n");
+            		    	break;
+            		    case 7 :
+                    		System.out.printf("Load integrity check : SHA-512\n");
+            		    	break;
+            		    case 8 :
+                    		System.out.printf("Load integrity check : CRC64\n");
+            		    	break;
+            		    default : ; // when aLoad_integrity_check = 0 (cf. GetIntegrityCheckValue)
+            		}
             	}
-                break;
+            	break;
             case PART_NUMBER :
             	if (lString.length() > 12) {
             		throw new SAXException("*** Error *** Too long part number");
@@ -539,7 +562,8 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
                 }
             	break;
             case INPUT_FILE :
-            	if ((aNorm_version == 1) || (aNorm_version == 2)) {
+            	if ((aInput_file_integrity_check != 0) && ((aNorm_version == 1) || (aNorm_version == 2))) {
+            		aInput_file_integrity_check = 0;
                 	System.out.printf("*** Warning *** integrity check is useless with ARINC665 version 1 or 2\n");
                 }
             	else {
@@ -562,7 +586,7 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
             		    case 8 :
                     		System.out.printf("Input file integrity check : CRC64\n");
             		    	break;
-            		    default : ;
+            		    default : ; // when aInput_file_integrity_check = 0 (cf. GetIntegrityCheckValue)
             		}
             	}
                 aInput_file = lString;
@@ -604,37 +628,38 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
                 }
                 break;
             case SUPPORT_FILE_LIST :
-            	if ((aNorm_version == 1) || (aNorm_version == 2)) {
-                	System.out.printf("*** Warning *** integrity check is useless with ARINC665 version 1 or 2\n");
-                }
-            	else {
-            		switch(aSupport_file_integrity_check) {
-            		    case 3 :
-                    		System.out.printf("Support file integrity check : CRC32\n");
-            		    	break;
-            		    case 4 :
-                    		System.out.printf("Support file integrity check : MD5\n");
-            		    	break;
-            		    case 5 :
-                    		System.out.printf("Support file integrity check : SHA-1\n");
-            		    	break;
-            		    case 6 :
-                    		System.out.printf("Support file integrity check : SHA-256\n");
-            		    	break;
-            		    case 7 :
-                    		System.out.printf("Support file integrity check : SHA-512\n");
-            		    	break;
-            		    case 8 :
-                    		System.out.printf("Support file integrity check : CRC64\n");
-            		    	break;
-            		    default : ;
-            		}
-            	}
             	if (aSupport_file == null) {
             		System.out.printf("Number of support files : 0\n");
             	}
             	else {
             		System.out.printf("Number of support files : %d\n", aSupport_file.length);
+	            	if ((aNorm_version == 1) || (aNorm_version == 2)) {
+	            		aSupport_file_integrity_check = 0;
+	                	System.out.printf("*** Warning *** integrity check is useless with ARINC665 version 1 or 2\n");
+	                }
+	            	else {
+	            		switch(aSupport_file_integrity_check) {
+	            		    case 3 :
+	                    		System.out.printf("Support file integrity check : CRC32\n");
+	            		    	break;
+	            		    case 4 :
+	                    		System.out.printf("Support file integrity check : MD5\n");
+	            		    	break;
+	            		    case 5 :
+	                    		System.out.printf("Support file integrity check : SHA-1\n");
+	            		    	break;
+	            		    case 6 :
+	                    		System.out.printf("Support file integrity check : SHA-256\n");
+	            		    	break;
+	            		    case 7 :
+	                    		System.out.printf("Support file integrity check : SHA-512\n");
+	            		    	break;
+	            		    case 8 :
+	                    		System.out.printf("Support file integrity check : CRC64\n");
+	            		    	break;
+	            		    default : ; // when aSupport_file_integrity_check = 0 (cf. GetIntegrityCheckValue)
+	            		}
+	            	}
             	}
                 break;
             case SUPPORT_FILE :
@@ -704,6 +729,33 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
                 break;
             case MEDIA :
             	aF_media_required = true;
+            	if ((aMedia_integrity_check != 0) && ((aNorm_version == 1) || (aNorm_version == 2))) {
+            		aMedia_integrity_check = 0;
+                	System.out.printf("*** Warning *** integrity check is useless with ARINC665 version 1 or 2\n");
+                }
+            	else {
+            		switch(aMedia_integrity_check) {
+            		    case 3 :
+                    		System.out.printf("Media integrity check : CRC32\n");
+            		    	break;
+            		    case 4 :
+                    		System.out.printf("Media integrity check : MD5\n");
+            		    	break;
+            		    case 5 :
+                    		System.out.printf("Media integrity check : SHA-1\n");
+            		    	break;
+            		    case 6 :
+                    		System.out.printf("Media integrity check : SHA-256\n");
+            		    	break;
+            		    case 7 :
+                    		System.out.printf("Media integrity check : SHA-512\n");
+            		    	break;
+            		    case 8 :
+                    		System.out.printf("Media integrity check : CRC64\n");
+            		    	break;
+            		    default : ; // when aMedia_integrity_check = 0 (cf. GetIntegrityCheckValue)
+            		}
+            	}
             	break;
         }
     }

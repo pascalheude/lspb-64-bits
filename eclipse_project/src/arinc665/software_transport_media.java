@@ -17,7 +17,7 @@ public class software_transport_media {
      **************************************************************************/
     public software_transport_media(ARINC_norm_version a_norm_version,
                                     String a_load_PN,
-                                    char a_load_integrity_check,
+                                    char a_media_integrity_check,
                                     String a_sub_directory,
                                     String[] a_THWID_list,
                                     software_part a_software_part) throws Exception {
@@ -47,7 +47,7 @@ public class software_transport_media {
                                                          a_software_part.aData_file,
                                                          a_software_part.aSupport_file,
                                                          a_software_part.aBatch_file,
-                                                         a_load_integrity_check);
+                                                         a_media_integrity_check);
         }
         else {
             // Initialize the list of files file
@@ -59,7 +59,7 @@ public class software_transport_media {
                                                          aList_of_batch_file,
                                                          a_software_part.aData_file,
                                                          a_software_part.aSupport_file,
-                                                         a_load_integrity_check);
+                                                         a_media_integrity_check);
         }
         // Build the list of files file
         aList_of_files_file.BuildListOfFilesFile(a_norm_version);

@@ -31,6 +31,7 @@ public class ARINC665 {
 					boolean a_F_with_UDD,
 					byte[] a_UDD,
 					boolean a_F_media_required,
+					char a_media_integrity_check,
 					String a_media_PN,
 					boolean a_F_with_CRC) throws Exception {
 
@@ -57,7 +58,7 @@ public class ARINC665 {
         if (a_F_media_required) {
         aSoftware_transport_media = new software_transport_media(a_norm_version,
                                                                  a_media_PN,
-                                                                 a_load_integrity_check,
+                                                                 a_media_integrity_check,
                                                                  a_sub_directory,
                                                                  a_THWID_list,
                                                                  aSoftware_part);
