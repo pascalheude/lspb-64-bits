@@ -234,7 +234,7 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
             pXML_tag = T_XMLTag.THW_ID_LIST;
             try {
                 Integer i = Integer.valueOf(a_attr.getValue("number"));
-                if (i <= 0) {
+                if (i <= 0) { // Attribute number of THW_ID_LIST shall be grater than 0
                     throw new SAXException("*** Error *** Number in tag THW_ID_LIST shall be greater than 0");
                 }
                 else {
@@ -269,7 +269,7 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
             }
             try {
                 Integer i = Integer.valueOf(a_attr.getValue("number"));
-                if (i < 0) {
+                if (i <= 0) { // Attribute number of SUPPORT_FILE_LIST shall be greater than 0)
                     throw new SAXException("*** Error *** Number in tag SUPPORT_FILE_LIST shall be greater than 0");
                 }
                 else if (i > 0) {
