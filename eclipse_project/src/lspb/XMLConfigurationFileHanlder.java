@@ -504,7 +504,7 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
                 }
                 break;
             case CODE :
-                if (lString.matches("[A-Z]{3}") == false) {
+                if (lString.matches("[A-Z]{3}") == false) { // CODE tag shall be 3 letters
                     throw new SAXException("*** Error *** Invalid company code");
                 }
                 else {
@@ -542,8 +542,8 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
             	}
             	break;
             case PART_NUMBER :
-            	if (lString.length() > 12) {
-            		throw new SAXException("*** Error *** Too long part number");
+            	if (lString.matches("[A-Za-z0-9]{1,12}") == false) { // PART NUMBER shall be alphanumeric, 1 to 12 characters
+            		throw new SAXException("*** Error *** Invalid part number");
             	}
             	else {
             	}
