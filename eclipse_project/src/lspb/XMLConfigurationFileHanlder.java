@@ -3,6 +3,8 @@ package lspb;
 import java.io.File;
 import org.xml.sax.*;
 import org.xml.sax.helpers.*;
+import java.nio.file.Paths;
+import java.nio.file.Path;
 
 /*
  * Class : XMLConfigurationFileHanlder
@@ -601,6 +603,11 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
                 break;
             case DIRECTORY :
                 aSub_directory = lString;
+                if (Paths.get(lString).isAbsolute() == true) { // Absolute path is invalid
+                    throw new SAXException("*** Error *** Path in DIRECTORY shall be relative");
+                }
+                else {
+                }
                 System.out.printf("Directory : %s\n", aSub_directory);
                 break;
             case SPLIT_SIZE :
