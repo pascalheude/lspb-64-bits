@@ -121,7 +121,7 @@ public class LSPB extends JFrame {
 	public static ARINC665 aARINC665;
 	private static ARINC_norm_version aARINC_norm_version;
 	private static final int kSIS_system_zone_size = 0x3B0;
-	private static final String kTitle = "LSPB v4.2 beta";
+	private static final String kTitle = "LSPB v4.2";
 	private final String kARINC_logo = "/images/arinc_logo.jpg";
 	/**************************************************************************
 	 ** Private method : DisplayUsage                                        **

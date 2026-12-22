@@ -471,6 +471,11 @@ class XMLConfigurationFileHanlder extends DefaultHandler {
                 break;
             case KEY :
             	aKey = new String(lString);
+            	if (lString.matches("[A-Z0-9]{1,32}") == false) {
+                    throw new SAXException("*** Error *** Invalid key");
+            	}
+            	else {
+            	}
             	if (aF_debug) {
                 	int i;
             		for (i=0;(i < (2 * (aKey.length() / 2))) && (i < 12);i+=2) {
